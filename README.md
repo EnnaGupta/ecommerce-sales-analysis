@@ -1,10 +1,10 @@
 # E-Commerce Sales & Customer Behaviour Analysis
 
-An end-to-end Data Analytics portfolio project analyzing **541,909** raw transactions from the **UCI Online Retail Dataset** (`2010-12-01` to `2011-12-09`) using **Python**, **PostgreSQL**, and **Data Visualization** to uncover revenue drivers, customer RFM segments, return hotspots, and actionable growth recommendations.
+Sales performance, customer segmentation (RFM), and return analysis on **541,909** raw transactions from the **UCI Online Retail Dataset** (`2010-12-01` to `2011-12-09`) using **Python** and **PostgreSQL**.
 
 ---
 
-## Key Performance Indicators (Reconciled Python & PostgreSQL)
+## Key Metrics (Reconciled Across Python & PostgreSQL)
 
 | KPI | Value |
 | --- | --- |
@@ -36,43 +36,42 @@ ecommerce-sales-analysis/
 │       ├── returns_retail.csv        # 9,252 cancelled/returned transactions
 │       └── rfm_segments.csv          # 4,334 customer-level RFM scores & segments
 ├── notebooks/
-│   └── analysis.ipynb                # Full Python ETL, Cleaning, EDA, RFM & Charts
+│   └── analysis.ipynb                # Python ETL, cleaning, EDA, RFM & charts
 ├── sql/
-│   ├── schema.sql                    # PostgreSQL DDL & \copy import script
-│   └── analysis.sql                  # 7 analytical SQL queries + reconciliation
+│   ├── schema.sql                    # PostgreSQL table DDL & \copy import
+│   └── analysis.sql                  # Analytical SQL queries & reconciliation check
 ├── dashboard/
-│   ├── sales_dashboard.png           # Executive 1-page dashboard (300 DPI)
-│   ├── monthly_revenue.png           # Monthly revenue trend with Nov peak & Dec partial flag
+│   ├── sales_dashboard.png           # 1-page executive dashboard (300 DPI)
+│   ├── monthly_revenue.png           # Monthly revenue trend (Dec 2011 partial flagged)
 │   ├── top_products.png              # Top 10 products by gross revenue
 │   ├── country_revenue.png           # Top 10 international markets (excl. UK)
 │   └── rfm_segments.png              # Customer share vs. revenue share by RFM segment
-├── insights.md                       # Executive report, cleaning waterfall & interview Q&A
+├── insights.md                       # Business report, cleaning waterfall & recommendations
 ├── requirements.txt                  # Python dependencies
-├── PROJECT_INSTRUCTIONS.md           # Project specification
-└── README.md                         # Portfolio overview
+└── README.md                         # Project overview
 ```
 
 ---
 
-## Key Insights
+## Highlights
 
-1. **Q4 Seasonality Peak:** Revenue peaked in **November 2011** at **£1,453,265.98** (+31.63% MoM), with Sep–Nov generating **34.97%** of annual gross revenue.
-2. **RFM Pareto Concentration:** **Champions** (30.34% of customers, 1,315 buyers) drive **72.97%** (**£6.38M**) of identified customer revenue, while **267 At-Risk High Value** customers (£417K historical spend) have been inactive for ~150 days.
-3. **UK Concentration vs. B2B International:** The **UK** accounts for **85.10%** (£8.73M) of revenue, while **Netherlands** (£283.9K), **EIRE** (£276.1K), **Germany** (£205.4K), **France** (£184.7K), and **Australia** (£138.1K) show high-AOV wholesale potential.
-4. **Return Hotspots:** **8.83%** (£905.0K) return rate is heavily driven by two massive bulk cancellations (`23843` at £168.5K and `23166` at £77.5K) plus `AMAZON FEE` (£235.3K) and `Manual` (£146.8K) adjustments.
+- **Q4 Seasonality:** Revenue peaked in **November 2011** at **£1,453,265.98** (+31.63% MoM), with Sep–Nov driving **34.97%** of gross revenue.
+- **RFM Concentration:** **Champions** (30.34% of customers, 1,315 buyers) generated **72.97%** (**£6.38M**) of identified customer revenue, while **267 At-Risk High Value** buyers (£417K historical spend) have been inactive for ~150 days.
+- **Market Mix:** The **UK** accounts for **85.10%** (£8.73M) of revenue; **Netherlands** (£283.9K), **EIRE** (£276.1K), **Germany** (£205.4K), **France** (£184.7K), and **Australia** (£138.1K) lead international wholesale demand.
+- **Return Drivers:** The **8.83%** (£905.0K) return rate is heavily impacted by two large bulk cancellations (`23843` at £168.5K and `23166` at £77.5K) plus `AMAZON FEE` (£235.3K) and `Manual` (£146.8K) adjustments.
 
-See [insights.md](insights.md) for the full Data Cleaning Waterfall, Business Problems, Quantified Recommendations, and Interview Readiness Q&A.
+Full methodology, cleaning waterfall, and recommendations are in [insights.md](insights.md).
 
 ---
 
-## How to Reproduce
+## How to Run
 
 1. **Install dependencies:**
    ```bash
    pip install -r requirements.txt
    ```
 2. **Run Python ETL, EDA, RFM & Charts:**
-   Execute `notebooks/analysis.ipynb` to generate `data/processed/*.csv` and `dashboard/*.png`.
+   Open and run `notebooks/analysis.ipynb` to generate `data/processed/*.csv` and `dashboard/*.png`.
 3. **Load & Query PostgreSQL:**
    ```bash
    createdb ecommerce_retail
